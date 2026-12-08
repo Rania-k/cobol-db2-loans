@@ -24,6 +24,7 @@ jobs:
         run: |
           sudo git clone --depth 1 https://github.com/opensourcecobol/Open-COBOL-ESQL /opt/ocesql
           cd /opt/ocesql
+          sudo autoreconf -fi
           sudo ./configure --prefix=/usr/local
           sudo make
           sudo make install
@@ -37,4 +38,4 @@ jobs:
         run: cat tests/work/tc01/arrears_report_2026-12-31.txt || true
       - name: Diagnostics on failure
         if: failure()
-        run: for f in tests/work/*.log; do echo "== $f"; cat "$f"; done
+        run: for f in tests/work/*.log; do echo "== $f"; cat "$f"; done || true
