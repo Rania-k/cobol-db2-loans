@@ -1,0 +1,31 @@
+LOAN ARREARS REPORT                     RUN DATE: 2026-12-31
+----------------------------------------------------------------------------------------------------
+ARREARS BY PRODUCT AND RISK GRADE (OPEN AND DEFAULTED  LOANS)
+PRODUCT GRADE  LOANS   OUTSTANDING BALANCE              1-30 DAYS     31-60     61-90  OVER 90
+----------------------------------------------------------------------------------------------------
+  CAR     A      1            11,400.00          0.00      0.00      0.00      0.00
+  CAR     B      1             8,100.00          0.00      0.00      0.00      0.00
+  MTG     A      1            98,200.00          0.00      0.00      0.00      0.00
+  MTG     D      1            85,000.00        700.00      0.00      0.00      0.00
+  PER     D      1             3,000.00          0.00    250.00    250.00    250.00
+----------------------------------------------------------------------------------------------------
+  TOT            5           205,700.00        700.00    250.00    250.00    250.00
+
+REJECTED PAYMENTS
+   REC  PAY REF   LOAN        CODE  REASON
+----------------------------------------------------------------------------------------------------
+     4  R0000004  L000000099  E001  LOAN NOT FOUND
+     5  R0000005  L000000004  E002  LOAN IS CLOSED
+     6  R0000006  L000000003  E003  AMOUNT DOES NOT MATCH INSTALMENT
+     8  R0000008  L000000006  E004  AMOUNT MISSING OR ZERO
+     9  R0000001  L000000001  E005  PAYMENT REFERENCE ALREADY POSTED
+    10  R0000009  L000000001  E006  INVALID PAYMENT DATE
+
+CONTROL TOTALS
+----------------------------------------------------------------------------------------------------
+  PAYMENT RECORDS IN (LNPOST)                11
+  PAYMENTS POSTED / AMOUNT                    5           3,300.00
+  PAYMENTS REJECTED                           6
+  INSTALMENTS MARKED LATE TODAY               4
+  LOANS FLAGGED DEFAULTED TODAY               1
+RECONCILIATION: OK  (IN = POSTED + REJECTED)

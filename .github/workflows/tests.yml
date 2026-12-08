@@ -12,7 +12,7 @@ jobs:
           POSTGRES_DB: loansdb
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U loans" --health-interval 5s
+          --health-cmd "pg_isready -U loans -d loansdb" --health-interval 5s
           --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
