@@ -4,7 +4,7 @@ OCESQL   ?= ocesql
 COBC     ?= cobc
 OCLIB    ?= /usr/local/lib
 OCCOPY   ?= /opt/ocesql/copy
-COBFLAGS ?= -x -I copybooks -I $(OCCOPY)
+COBFLAGS ?= -x -fstatic-call -I copybooks -I $(OCCOPY)
 PROGRAMS  = LNPOST LNARREAR
 
 all: $(addprefix bin/,$(PROGRAMS))
