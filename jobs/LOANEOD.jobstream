@@ -1,0 +1,13 @@
+# ---------------------------------------------------------------------
+# LOANEOD - end-of-day loan servicing job stream
+# Modelled on TWS/OPC job streams: a run cycle, jobs, predecessor
+# (FOLLOWS) dependencies and a maximum acceptable return code per job.
+# Interpreted by scheduler.sh; the RUNCYCLE line is documentation only.
+# ---------------------------------------------------------------------
+SCHEDULE LOANEOD
+RUNCYCLE WORKDAYS AT 0200
+# JOB      SCRIPT               FOLLOWS     MAXRC
+JOB INPUTCHK jobs/inputchk.sh   -           0
+JOB LNPOST   jobs/lnpost.sh     INPUTCHK    4
+JOB LNARREAR jobs/lnarrear.sh   LNPOST      4
+END

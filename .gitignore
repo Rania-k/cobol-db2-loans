@@ -1,0 +1,6 @@
+bin/
+build/
+work/
+tests/work/
+*.o
+*.so

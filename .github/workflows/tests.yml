@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: loans
+          POSTGRES_PASSWORD: loans
+          POSTGRES_DB: loansdb
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U loans" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GnuCOBOL, PostgreSQL client and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnucobol libpq-dev postgresql-client autoconf automake libtool bison flex
+      - name: Build Open COBOL ESQL (embedded SQL precompiler)
+        run: |
+          sudo git clone --depth 1 https://github.com/opensourcecobol/Open-COBOL-ESQL /opt/ocesql
+          cd /opt/ocesql
+          sudo ./configure --prefix=/usr/local
+          sudo make
+          sudo make install
+          sudo ldconfig
+      - name: Versions
+        run: cobc --version | head -1 && ocesql --version || true
+      - name: Build and test
+        run: make test
+      - name: Show report
+        if: always()
+        run: cat tests/work/tc01/arrears_report_2026-12-31.txt || true
+      - name: Diagnostics on failure
+        if: failure()
+        run: for f in tests/work/*.log; do echo "== $f"; cat "$f"; done
